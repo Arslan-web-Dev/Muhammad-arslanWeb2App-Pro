@@ -64,7 +64,11 @@ export function AppShell({ children, theme, setTheme }: AppShellProps) {
             <ThemeToggle theme={theme} setTheme={setTheme} />
             <button
               type="button"
-              onClick={() => void supabase.auth.signOut()}
+              onClick={() => {
+                if (supabase) {
+                  void supabase.auth.signOut();
+                }
+              }}
               className="w-full rounded-2xl border border-slate-900/10 px-4 py-3 text-sm font-semibold transition hover:bg-slate-950 hover:text-white dark:border-white/10 dark:hover:bg-white dark:hover:text-slate-950"
             >
               Sign out

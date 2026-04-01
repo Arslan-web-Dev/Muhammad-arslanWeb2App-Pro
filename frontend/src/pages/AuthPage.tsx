@@ -5,7 +5,7 @@ import { ArrowRight, Github, Globe2 } from "lucide-react";
 import { ParticleField } from "../components/ParticleField";
 import { ThemeToggle } from "../components/ThemeToggle";
 import pulseOrb from "../animations/pulseOrb";
-import { supabase } from "../lib/supabaseClient";
+import { hasSupabaseEnv, supabase } from "../lib/supabaseClient";
 
 type AuthPageProps = {
   theme: "light" | "dark";
@@ -20,6 +20,11 @@ export function AuthPage({ theme, setTheme }: AuthPageProps) {
   const [status, setStatus] = useState<string | null>(null);
 
   const handleAuth = async () => {
+    if (!supabase) {
+      setStatus("Supabase environment variables are missing.");
+      return;
+    }
+
     if (mode === "signup") {
       const { error } = await supabase.auth.signUp({
         email,
@@ -37,6 +42,11 @@ export function AuthPage({ theme, setTheme }: AuthPageProps) {
   };
 
   const handleGoogleAuth = async () => {
+    if (!supabase) {
+      setStatus("Supabase environment variables are missing.");
+      return;
+    }
+
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google"
     });
@@ -141,10 +151,20 @@ export function AuthPage({ theme, setTheme }: AuthPageProps) {
           </div>
 
           <div className="mt-6 space-y-3">
-            <button type="button" onClick={handleAuth} className="primary-button w-full">
+            <button
+              type="button"
+              onClick={handleAuth}
+              disabled={!hasSupabaseEnv}
+              className="primary-button w-full disabled:cursor-not-allowed disabled:opacity-60"
+            >
               {mode === "login" ? "Sign in" : "Create account"}
             </button>
-            <button type="button" onClick={handleGoogleAuth} className="secondary-button w-full">
+            <button
+              type="button"
+              onClick={handleGoogleAuth}
+              disabled={!hasSupabaseEnv}
+              className="secondary-button w-full disabled:cursor-not-allowed disabled:opacity-60"
+            >
               Continue with Google
             </button>
           </div>

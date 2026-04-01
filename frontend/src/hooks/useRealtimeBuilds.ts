@@ -13,6 +13,11 @@ export function useRealtimeBuilds(buildId = "demo-build") {
   );
 
   useEffect(() => {
+    if (!supabase) {
+      return;
+    }
+
+    const client = supabase;
     const channel = supabase
       .channel(`build-logs:${buildId}`)
       .on(
@@ -38,7 +43,7 @@ export function useRealtimeBuilds(buildId = "demo-build") {
       .subscribe();
 
     return () => {
-      void supabase.removeChannel(channel);
+      void client.removeChannel(channel);
     };
   }, [buildId]);
 

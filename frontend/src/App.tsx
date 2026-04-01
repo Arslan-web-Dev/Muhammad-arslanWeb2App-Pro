@@ -9,6 +9,7 @@ import { CreateProjectPage } from "./pages/CreateProjectPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { DownloadsPage } from "./pages/DownloadsPage";
 import { SettingsPage } from "./pages/SettingsPage";
+import { hasSupabaseEnv } from "./lib/supabaseClient";
 
 export default function App() {
   const location = useLocation();
@@ -27,6 +28,24 @@ export default function App() {
           Syncing Supabase session...
         </div>
       </div>
+    );
+  }
+
+  if (!hasSupabaseEnv) {
+    return (
+      <AppShell theme={theme} setTheme={setTheme}>
+        <div className="glass-panel mx-auto max-w-3xl space-y-4 p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-accent-coral">
+            Vercel setup required
+          </p>
+          <h1 className="font-display text-4xl font-bold text-slate-950 dark:text-white">
+            Add Supabase environment variables to activate the app.
+          </h1>
+          <p className="text-sm text-slate-600 dark:text-slate-300">
+            Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in Vercel project settings, then redeploy.
+          </p>
+        </div>
+      </AppShell>
     );
   }
 
