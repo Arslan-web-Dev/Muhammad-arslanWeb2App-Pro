@@ -1,0 +1,17 @@
+{
+  "name": "@web2app-pro/build-engine",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "build": "node -e \"console.log('No build step configured for build-engine yet.')\"",
+    "lint": "node -e \"console.log('No lint step configured for build-engine yet.')\""
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.8",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
